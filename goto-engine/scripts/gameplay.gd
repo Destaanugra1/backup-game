@@ -24,7 +24,7 @@ func _ready() -> void:
 	popup_timer.timeout.connect(func(): popup.visible = false)
 	for coin in $Coins.get_children():
 		coin.body_entered.connect(_on_coin_entered.bind(coin))
-	$Player/Visual.color = GameState.current_character_color()
+	$Player/Sprite.modulate = GameState.current_character_color()
 	_setup_level()
 	_refresh()
 
